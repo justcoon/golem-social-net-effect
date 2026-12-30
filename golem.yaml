@@ -18,6 +18,12 @@ components:
   golem-social-net-effect:effect-main:
     dir: ""
     templates: effect
+    buildMergeMode: prepend
+    build:
+      - command: npm run build
+        dir: frontend
+        sources: ["src/**/*", "index.html", "package.json"]
+        targets: ["dist/**/*"]
 #    plugins:
 #      - name: golem-otlp-exporter
 #        version: "1.5.8"
@@ -29,6 +35,14 @@ components:
     presets:
       local:
         default: true
+
+agents:
+  WebFrontend:
+    files:
+      - sourcePath: ./frontend/dist/
+        targetPath: /frontend/
+        permissions: read-only
+
 httpApi:
   deployments:
     local:
@@ -47,3 +61,4 @@ httpApi:
         UserTimelineUpdatesAgent: {}
         UserChatsUpdatesStreamAgent: {}
         UserTimelineUpdatesStreamAgent: {}
+        WebFrontend: {}

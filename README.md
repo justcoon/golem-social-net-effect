@@ -35,9 +35,9 @@ The application follows a granular agent-based architecture, where different asp
 - **User Chats Updates Stream Agent**: Streams live chat and message updates for a user using Golem Durable Streams (SSE).
 
 ### Frontend
-The application includes a web-based frontend built with Vue 3, TypeScript, Vite, and Tailwind CSS.
+The application includes a web-based frontend built with Vue 3, TypeScript, Vite, and Tailwind CSS, served directly by Golem via the `WebFrontend` HTTP router ([src/web.ts](./src/web.ts)) at [http://localhost:9006/](http://localhost:9006/) when deployed.
 
-For detailed information on how to set up, build, and run the frontend, including its backend proxy configuration, please refer to the [Frontend README](./frontend/README.md).
+For detailed information on how to set up, build, and run the frontend in development mode, including its backend proxy configuration, please refer to the [Frontend README](./frontend/README.md).
 
 ### Key Features
 - **RESTful API** for all social net operations
@@ -105,6 +105,8 @@ All core agents (User, User Index, Post, User Posts, User Timeline) have their s
    golem build
    golem deploy
    ```
+
+   Once deployed, open [http://localhost:9006/](http://localhost:9006/) in your browser to access the web UI served by `WebFrontend`.
 
 4. **Import Sample Data**:
    For information on importing sample data, see the [Data README](./data/README.md).
